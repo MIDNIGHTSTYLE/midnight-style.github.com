@@ -1,0 +1,12 @@
+  - name: Build Jekyll site using Docker
+    run: |
+      docker run --rm \
+        -v ${{ github.workspace }}:/srv/jekyll \
+        jekyll/builder:latest \
+        jekyll build
+
+  - name: Upload site artifact
+    uses: actions/upload-artifact@v3
+    with:
+      name: jekyll-site
+      path: _site
